@@ -39,3 +39,12 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# lead capture demo storage
+/data/
+
+# agent / AI tooling (impeccable skills, IDE assistants) — not part of the site
+/.claude/
+/.cursor/
+/.gemini/
+/.agents/

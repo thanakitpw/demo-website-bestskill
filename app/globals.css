@@ -1,26 +1,118 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/*
+  RÅST · design system (impeccable pass)
+  Committed olive — "green coffee" (unroasted bean) carries the brand on pure white.
+  Warmth from accent + type + imagery, never from a tinted surface. OKLCH throughout.
+*/
+
+@theme {
+  --color-bg: oklch(1 0 0);
+  --color-surface: oklch(0.968 0.006 130);
+
+  --color-ink: oklch(0.23 0.018 135);
+  --color-muted: oklch(0.52 0.018 135);
+
+  --color-primary: oklch(0.45 0.085 132);
+  --color-primary-deep: oklch(0.34 0.06 134);
+  --color-on-primary: oklch(0.96 0.012 120);
+
+  --color-accent: oklch(0.7 0.132 71);
+  --color-on-accent: oklch(0.21 0.02 70);
+
+  --color-line: oklch(0.9 0.008 130);
+  --color-line-on-dark: oklch(0.5 0.03 134);
+
+  --font-sans: var(--font-anuphan), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-bricolage), var(--font-anuphan), ui-sans-serif,
+    system-ui, sans-serif;
+
+  --radius: 3px;
+
+  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  body {
+    background: var(--color-bg);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background: var(--color-primary);
+    color: var(--color-on-primary);
+  }
+
+  *:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+    border-radius: 2px;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer components {
+  .font-display {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
+
+  /* Scroll reveal — enhances already-visible content (no visibility gating). */
+  .reveal {
+    opacity: 0.001;
+    transform: translateY(20px);
+    transition:
+      opacity 0.7s var(--ease-out-quart),
+      transform 0.7s var(--ease-out-quart);
+    will-change: opacity, transform;
+  }
+  .reveal.is-visible {
+    opacity: 1;
+    transform: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .reveal {
+      opacity: 1;
+      transform: none;
+      transition: none;
+    }
+  }
+}
+
+/* Trust-bar marquee */
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+.animate-marquee {
+  animation: marquee 34s linear infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee {
+    animation: none;
+  }
 }
