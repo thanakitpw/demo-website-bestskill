@@ -6,6 +6,9 @@ const nextConfig: NextConfig = {
     root: __dirname,
   },
   images: {
+    // Serve straight from the Unsplash CDN (URLs already carry w/q sizing).
+    // Avoids Vercel's Image Optimization quota on the Hobby plan for this demo.
+    unoptimized: true,
     remotePatterns: [
       {
         protocol: "https",
